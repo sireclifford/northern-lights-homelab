@@ -1,0 +1,8 @@
+# Logs from running the scripts
+*-log.txt
+*.log
+
+# Never commit credentials
+*.pfx
+*password*
+*secret*
