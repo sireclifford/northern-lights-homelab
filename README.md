@@ -1,0 +1,65 @@
+# Northern Lights Care Home: Windows Server Home Lab
+
+A hands-on IT lab simulating the network of a fictional 15-staff long-term care home in Yellowknife. Built on Hyper-V to practise the day-to-day work of an IT support technician: identity management, networking, Group Policy, security and PowerShell automation.
+
+> This is a lab environment I designed and built myself. The company, staff and scenario are fictional.
+
+## The scenario
+
+Northern Lights Care Home had separate accounts on every PC, passwords on sticky notes, and resident care notes kept on a USB stick. As their first IT technician, I built a central Windows domain so every staff member has one work account, private department folders, and PCs that enforce privacy rules automatically.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Host["ThinkPad host (Hyper-V)"]
+    GW["Laptop gateway + NAT<br/>192.168.100.1"]
+    SW["NL-Switch<br/>Internal virtual switch"]
+    DC["NL-DC01<br/>Windows Server 2025<br/>AD DS, DNS, DHCP<br/>192.168.100.10"]
+    PC["NL-PC01<br/>Windows 11 Enterprise<br/>DHCP client"]
+  end
+  NET["Internet"]
+  DC --- SW
+  PC --- SW
+  SW --- GW
+  GW --> NET
+```
+
+| Item | Value |
+|---|---|
+| Domain | nlcare.internal (NetBIOS: NLCARE) |
+| Network | 192.168.100.0/24, gateway .1, NAT to the internet |
+| DHCP scope | 192.168.100.100 to .200, with router and DNS options |
+| Server | NL-DC01: Windows Server 2025 (AD DS, DNS, DHCP) |
+| Client | NL-PC01: Windows 11 Enterprise, domain-joined |
+
+## What I built
+
+- **Virtual network:** Hyper-V internal switch with NAT, planned IP addressing and a static IP for the domain controller
+- **Active Directory:** a new forest and domain, with DNS forwarding for internet names
+- **DHCP:** authorized scope handing out address, gateway, DNS server and domain name
+- **Directory structure:** OUs per department, security groups, staff accounts and a Disabled Users OU
+- **Help-desk tasks:** identity-verified password resets, a domain account lockout policy, and lockout investigation using Security event 4740
+- **File sharing:** department shares using share and NTFS permissions (least privilege, need to know)
+- **Group Policy:** drive mapping with item-level targeting, and a workstation security baseline (5-minute screen lock, USB storage blocked, logon banner, last user hidden)
+- **PowerShell automation:** bulk onboarding from a CSV file and a full offboarding script, both with logging
+
+## Scripts
+
+| Script | What it does |
+|---|---|
+| [New-NLStaff.ps1](scripts/New-NLStaff.ps1) | Creates staff accounts from HR's CSV list: builds usernames, places each in the right OU and group, skips existing accounts and logs every action |
+| [Remove-NLStaff.ps1](scripts/Remove-NLStaff.ps1) | Offboards a leaver: disables the account, removes group access, records the ticket number and moves it to Disabled Users |
+
+## Skills demonstrated
+
+Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Troubleshooting · Documentation · Ticket notes
+
+## Roadmap
+
+- [ ] Join a physical laptop over an external switch
+- [ ] Backup and tested restore of the domain controller
+- [ ] Second domain controller for redundancy
+- [ ] Daily health-report script
+- [ ] Ticketing workflow in ServiceNow
+- [ ] Hybrid identity with Microsoft Entra ID
