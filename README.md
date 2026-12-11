@@ -43,6 +43,7 @@ flowchart LR
 - **File sharing:** department shares using share and NTFS permissions (least privilege, need to know)
 - **Group Policy:** drive mapping with item-level targeting, and a workstation security baseline (5-minute screen lock, USB storage blocked, logon banner, last user hidden)
 - **PowerShell automation:** bulk onboarding from a CSV file and a full offboarding script, both with logging
+- **Off-network testing:** moved a domain PC to an external network (Hyper-V External switch) and documented cached logons, DNS failure and recovery
 
 ## Scripts
 
@@ -53,7 +54,7 @@ flowchart LR
 
 ## Skills demonstrated
 
-Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Troubleshooting · Documentation · Ticket notes
+Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Troubleshooting (APIPA, DNS, cached credentials) · Documentation · Ticket notes
 
 ## Screenshots
 
@@ -61,10 +62,22 @@ Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS a
 |---|---|
 | ![Active Directory structure](screenshots/ad-structure.png) | ![DHCP lease for NL-PC01](screenshots/dhcp-leases.png) |
 | ![Mapped drives for a nurse](screenshots/mapped-drives.png) | ![Logon banner](screenshots/logon-banner.png) |
+| ![User Group Policy results](screenshots/gpo-user.png) | ![Computer Group Policy results](screenshots/gpo-computer.png) |
+| ![Disabled account after offboarding](screenshots/account-disabled.png) | |
+
+## Case studies
+
+Real problems I hit while building the lab, written up as tickets: symptoms, investigation, fix and lessons.
+
+| # | Case study |
+|---|---|
+| 01 | [Failed ping, working gateway](case-studies/01-failed-ping-working-gateway.md) |
+| 02 | [Command on the wrong machine](case-studies/02-command-on-the-wrong-machine.md) |
+| 03 | [DNS timeouts and a 169.254 address (DHCP server down)](case-studies/03-apipa-dhcp-server-down.md) |
 
 ## Roadmap
 
-- [ ] Join a physical laptop over an external switch
+- [x] Test a domain PC on an external network
 - [ ] Backup and tested restore of the domain controller
 - [ ] Second domain controller for redundancy
 - [ ] Daily health-report script
