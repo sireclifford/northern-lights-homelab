@@ -55,6 +55,13 @@ flowchart LR
 
 Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Troubleshooting · Documentation · Ticket notes
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Active Directory structure](screenshots/ad-structure.png) | ![DHCP lease for NL-PC01](screenshots/dhcp-leases.png) |
+| ![Mapped drives for a nurse](screenshots/mapped-drives.png) | ![Logon banner](screenshots/logon-banner.png) |
+
 ## Roadmap
 
 - [ ] Join a physical laptop over an external switch
