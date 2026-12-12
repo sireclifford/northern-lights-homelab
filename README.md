@@ -43,6 +43,7 @@ flowchart LR
 - **File sharing:** department shares using share and NTFS permissions (least privilege, need to know)
 - **Group Policy:** drive mapping with item-level targeting, and a workstation security baseline (5-minute screen lock, USB storage blocked, logon banner, last user hidden)
 - **PowerShell automation:** bulk onboarding from a CSV file and a full offboarding script, both with logging
+- **Backup and recovery:** a dedicated backup disk, a scheduled nightly backup of the file shares with a tested restore, and the AD Recycle Bin to restore a deleted account with its original SID and groups
 - **Off-network testing:** moved a domain PC to an external network (Hyper-V External switch) and documented cached logons, DNS failure and recovery
 
 ## Scripts
@@ -54,7 +55,7 @@ flowchart LR
 
 ## Skills demonstrated
 
-Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Troubleshooting (APIPA, DNS, cached credentials) · Documentation · Ticket notes
+Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Windows Server Backup · Troubleshooting (APIPA, DNS, cached credentials) · Documentation · Ticket notes
 
 ## Screenshots
 
@@ -78,7 +79,8 @@ Real problems I hit while building the lab, written up as tickets: symptoms, inv
 ## Roadmap
 
 - [x] Test a domain PC on an external network
-- [ ] Backup and tested restore of the domain controller
+- [x] Backup and tested restore (file shares and AD Recycle Bin)
+- [ ] System state backup of the domain controller
 - [ ] Second domain controller for redundancy
 - [ ] Daily health-report script
 - [ ] Ticketing workflow in ServiceNow
