@@ -16,10 +16,13 @@ flowchart LR
     GW["Laptop gateway + NAT<br/>192.168.100.1"]
     SW["NL-Switch<br/>Internal virtual switch"]
     DC["NL-DC01<br/>Windows Server 2025<br/>AD DS, DNS, DHCP<br/>192.168.100.10"]
+    DC2["NL-DC02<br/>Windows Server 2025<br/>AD DS, DNS<br/>192.168.100.11"]
     PC["NL-PC01<br/>Windows 11 Enterprise<br/>DHCP client"]
   end
   NET["Internet"]
   DC --- SW
+  DC2 --- SW
+  DC <-. replication .-> DC2
   PC --- SW
   SW --- GW
   GW --> NET
@@ -30,7 +33,7 @@ flowchart LR
 | Domain | nlcare.internal (NetBIOS: NLCARE) |
 | Network | 192.168.100.0/24, gateway .1, NAT to the internet |
 | DHCP scope | 192.168.100.100 to .200, with router and DNS options |
-| Server | NL-DC01: Windows Server 2025 (AD DS, DNS, DHCP) |
+| Servers | NL-DC01: Windows Server 2025 (AD DS, DNS, DHCP, file shares)<br/>NL-DC02: Windows Server 2025 (AD DS, DNS) |
 | Client | NL-PC01: Windows 11 Enterprise, domain-joined |
 
 ## What I built
@@ -43,6 +46,7 @@ flowchart LR
 - **File sharing:** department shares using share and NTFS permissions (least privilege, need to know)
 - **Group Policy:** drive mapping with item-level targeting, and a workstation security baseline (5-minute screen lock, USB storage blocked, logon banner, last user hidden)
 - **PowerShell automation:** bulk onboarding from a CSV file and a full offboarding script, both with logging
+- **Redundancy:** a second domain controller with replication verified by repadmin, DNS on both DCs, and a failover test with the first DC powered off
 - **Backup and recovery:** a dedicated backup disk, a scheduled nightly backup of the file shares with a tested restore, and the AD Recycle Bin to restore a deleted account with its original SID and groups
 - **Off-network testing:** moved a domain PC to an external network (Hyper-V External switch) and documented cached logons, DNS failure and recovery
 
@@ -55,7 +59,7 @@ flowchart LR
 
 ## Skills demonstrated
 
-Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Windows Server Backup · Troubleshooting (APIPA, DNS, cached credentials) · Documentation · Ticket notes
+Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Windows Server Backup · AD replication (repadmin) · Troubleshooting (APIPA, DNS, cached credentials) · Documentation · Ticket notes
 
 ## Screenshots
 
@@ -75,13 +79,15 @@ Real problems I hit while building the lab, written up as tickets: symptoms, inv
 | 01 | [Failed ping, working gateway](case-studies/01-failed-ping-working-gateway.md) |
 | 02 | [Command on the wrong machine](case-studies/02-command-on-the-wrong-machine.md) |
 | 03 | [DNS timeouts and a 169.254 address (DHCP server down)](case-studies/03-apipa-dhcp-server-down.md) |
+| 04 | [Second DC running, but "the domain isn't available"](case-studies/04-failover-client-never-got-new-dns.md) |
 
 ## Roadmap
 
 - [x] Test a domain PC on an external network
 - [x] Backup and tested restore (file shares and AD Recycle Bin)
 - [ ] System state backup of the domain controller
-- [ ] Second domain controller for redundancy
+- [x] Second domain controller for redundancy
+- [ ] DHCP failover between both DCs
 - [ ] Daily health-report script
 - [ ] Ticketing workflow in ServiceNow
 - [ ] Hybrid identity with Microsoft Entra ID
