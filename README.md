@@ -46,6 +46,7 @@ flowchart LR
 - **File sharing:** department shares using share and NTFS permissions (least privilege, need to know)
 - **Group Policy:** drive mapping with item-level targeting, and a workstation security baseline (5-minute screen lock, USB storage blocked, logon banner, last user hidden)
 - **PowerShell automation:** bulk onboarding from a CSV file and a full offboarding script, both with logging
+- **Monitoring:** a daily health-check script (services, disk space, replication, backups, locked-out accounts, DHCP scope usage) run by Task Scheduler at 6:30 AM, with OK/WARN/FAIL results saved to a dated report
 - **Redundancy:** a second domain controller with replication verified by repadmin, DNS on both DCs, and a failover test with the first DC powered off
 - **Backup and recovery:** a dedicated backup disk, a scheduled nightly backup of the file shares with a tested restore, and the AD Recycle Bin to restore a deleted account with its original SID and groups
 - **Off-network testing:** moved a domain PC to an external network (Hyper-V External switch) and documented cached logons, DNS failure and recovery
@@ -56,10 +57,11 @@ flowchart LR
 |---|---|
 | [New-NLStaff.ps1](scripts/New-NLStaff.ps1) | Creates staff accounts from HR's CSV list: builds usernames, places each in the right OU and group, skips existing accounts and logs every action |
 | [Remove-NLStaff.ps1](scripts/Remove-NLStaff.ps1) | Offboards a leaver: disables the account, removes group access, records the ticket number and moves it to Disabled Users |
+| [Get-NLHealth.ps1](scripts/Get-NLHealth.ps1) | Daily health check: services, disk space, replication, backup age, locked-out accounts and DHCP usage. Marks each OK/WARN/FAIL and saves a dated report; runs at 6:30 AM via Task Scheduler |
 
 ## Skills demonstrated
 
-Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Windows Server Backup · AD replication (repadmin) · Troubleshooting (APIPA, DNS, cached credentials) · Documentation · Ticket notes
+Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS and share permissions · Hyper-V · TCP/IP addressing and NAT · PowerShell scripting · Windows Server Backup · AD replication (repadmin) · Task Scheduler · Troubleshooting (APIPA, DNS, cached credentials) · Documentation · Ticket notes
 
 ## Screenshots
 
@@ -88,6 +90,6 @@ Real problems I hit while building the lab, written up as tickets: symptoms, inv
 - [ ] System state backup of the domain controller
 - [x] Second domain controller for redundancy
 - [ ] DHCP failover between both DCs
-- [ ] Daily health-report script
+- [x] Daily health-report script
 - [ ] Ticketing workflow in ServiceNow
 - [ ] Hybrid identity with Microsoft Entra ID
