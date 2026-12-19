@@ -70,7 +70,8 @@ Windows Server 2025 · Active Directory · DNS · DHCP · Group Policy · NTFS a
 | ![Active Directory structure](screenshots/ad-structure.png) | ![DHCP lease for NL-PC01](screenshots/dhcp-leases.png) |
 | ![Mapped drives for a nurse](screenshots/mapped-drives.png) | ![Logon banner](screenshots/logon-banner.png) |
 | ![User Group Policy results](screenshots/gpo-user.png) | ![Computer Group Policy results](screenshots/gpo-computer.png) |
-| ![Disabled account after offboarding](screenshots/account-disabled.png) | |
+| ![Disabled account after offboarding](screenshots/account-disabled.png) | ![Restored files from backup](screenshots/backup-restore.png) |
+| ![Daily health-check report](screenshots/health-report.png) | |
 
 ## Case studies
 
